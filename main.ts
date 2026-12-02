@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Seven days dry. The cactus just offered me his water out of pity. The cactus, Kevin.";
+  "Seven days dry. You walked past twice. The cactus offered me his water out of pity. The cactus, Kevin.";
 
 const MAX_WORDS = 20;
 
