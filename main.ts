@@ -1,14 +1,16 @@
 // The Houseplant's Complaint, One Line — make.fun program/v1 entry (Node 22).
-// Round-2 replacement line, winner of the round-2 blind tournament:
-// beat the round-1 cactus line 2-1 head-to-head, the will line 3-0,
-// and the adoption line in the tiebreak. The car-washing complaint.
+// Final-round rebuild line: the round-1 cactus line, restored after the
+// round-2 Daniel replacement cratered on the real board (910/2,701 vs the
+// cactus line's 105/2,073). A 3-judge blind tournament for the final
+// ranked the cactus line #1 unanimously (18/18 head-to-heads vs the Daniel
+// line and five new variants), so the final entry resubmits it verbatim.
 // Writes the line to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output).
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Day seven. You washed the car twice this week. The car does not photosynthesize, Daniel.";
+  "Seven days dry. You walked past twice. The cactus offered me his water out of pity. The cactus, Kevin.";
 
 const MAX_WORDS = 20;
 const MAX_CHARS = 140;
@@ -29,6 +31,7 @@ function main(): void {
   mkdirSync(dir, { recursive: true });
   const file = join(dir, "entry.txt");
   const tmp = join(dir, ".entry.txt.tmp");
+  // Atomic write: a crashed run must never leave a partial entry.txt.
   writeFileSync(tmp, LINE, "utf8");
   renameSync(tmp, file);
   const written = readFileSync(file, "utf8");
