@@ -1,17 +1,21 @@
 // The Houseplant's Complaint, One Line — make.fun program/v1 entry (Node 22).
-// Tournament winner (blind pairwise 5-0, clears calibration bar): the cactus-pity line.
+// Round-2 replacement line, winner of the round-2 blind tournament:
+// beat the round-1 cactus line 2-1 head-to-head, the will line 3-0,
+// and the adoption line in the tiebreak. The car-washing complaint.
 // Writes the line to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output).
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Seven days dry. You walked past twice. The cactus offered me his water out of pity. The cactus, Kevin.";
+  "Day seven. You washed the car twice this week. The car does not photosynthesize, Daniel.";
 
 const MAX_WORDS = 20;
+const MAX_CHARS = 140;
 
 function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("gate: empty entry");
+  if (text.length > MAX_CHARS) throw new Error(`gate: ${text.length} chars, max ${MAX_CHARS}`);
   if (text.includes("\n") || text.includes("\r")) throw new Error("gate: must be one line");
   const words = text.trim().split(/\s+/).length;
   if (words > MAX_WORDS) throw new Error(`gate: ${words} words, max ${MAX_WORDS}`);
